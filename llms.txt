@@ -1,0 +1,20 @@
+# Omeora
+
+> Omeora is a Bible study app for everyday believers. It runs in the web browser on any phone, tablet or computer at https://app.omeora.com and is free to start.
+
+- Every chapter of all 66 books opens with a Setting card (who wrote it, when, to whom, what was happening) and Go Deeper notes.
+- Tap any word to see the Hebrew, Aramaic or Greek behind the English, with meaning, form and where else it appears (follows the Berean Standard Bible).
+- Ask AI answers questions about Scripture, cites every verse it uses, treats the Bible as the final standard and presents disputed questions fairly. 5 free questions a day.
+- Guided study methods: SOAP, Prayerful reading and Inductive study, with hints that point back to the text.
+- Verse memorization with spaced-repetition reviews, and a private journal.
+- Translations: BSB, WEB and KJV.
+- Pricing: free; Omeora Plus ($4.99/month or $39.99/year) is planned and will add more Ask AI each day.
+- Beliefs: evangelical, non-denominational, aligned with the Apostles' Creed.
+
+## Pages
+
+- [Home and FAQ](https://omeora.com/)
+- [Bible chapter context](https://omeora.com/bible-chapter-context/)
+- [Hebrew and Greek word study](https://omeora.com/hebrew-greek-word-study/)
+- [SOAP Bible study](https://omeora.com/soap-bible-study/)
+- [Bible verse memorization](https://omeora.com/bible-verse-memorization/)
