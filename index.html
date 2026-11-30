@@ -51,7 +51,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:10;background:rgba(17,22,31,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.scrolled{border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding-top:env(safe-area-inset-top)}
-.bar img{height:30px;width:auto}
+.bar img{height:34px;width:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s,opacity .2s}
 .btn:active{transform:scale(.97)}
 .btn-gold{background:var(--gold);color:#18140D}
@@ -86,15 +86,16 @@ h2{font-size:clamp(30px,6vw,44px);line-height:1.12}
 .head p{color:var(--muted);margin:16px 0 0}
 .head .eyebrow,.join-box .eyebrow{color:var(--gold);margin:0 0 16px;max-width:none}
 
-.features{display:grid;gap:16px}
-@media (min-width:640px){.features{grid-template-columns:1fr 1fr}}
-@media (min-width:980px){.features{grid-template-columns:1fr 1fr 1fr}}
-.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px}
+.shows{display:grid;gap:64px}
+.show{display:grid;gap:28px;align-items:center}
+@media (min-width:820px){.shows{gap:96px}.show{grid-template-columns:1fr 1fr;gap:72px}.show:nth-child(even) .mini{order:-1}}
 .f .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,162,110,.12);color:var(--gold);margin-bottom:18px}
 .f .ic svg{width:22px;height:22px}
 .f.ai .ic{background:rgba(167,139,250,.14);color:var(--purple)}
-.f h3{font-size:22px;line-height:1.25;margin-bottom:8px}
-.f p{margin:0;color:var(--muted);font-size:16px}
+.f h3{font-size:clamp(26px,4.4vw,34px);line-height:1.15;margin-bottom:12px}
+.f p{margin:0;color:var(--muted);font-size:17px;max-width:30em}
+.mini{justify-self:center;width:min(250px,68vw);aspect-ratio:360/782;border-radius:32px;padding:7px;background:linear-gradient(160deg,#2A3348,#141A26);box-shadow:0 30px 60px -28px rgba(0,0,0,.8),0 0 0 1px rgba(243,238,228,.08)}
+.mini video{width:100%;height:100%;object-fit:cover;border-radius:26px;background:#0C1018}
 
 .who{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .who-grid{display:grid;gap:16px}
@@ -126,7 +127,7 @@ form .btn{height:50px}
 footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
 .foot{display:flex;flex-direction:column;gap:18px}
 @media (min-width:720px){.foot{flex-direction:row;align-items:center;justify-content:space-between}}
-.foot img{height:26px;width:auto;align-self:flex-start}
+.foot img{height:30px;width:auto;align-self:flex-start}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot a{text-decoration:none;color:var(--muted)}
 .foot a:hover{color:var(--text)}
@@ -140,7 +141,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 <body>
 <header id="top">
   <div class="wrap bar">
-    <a href="/" aria-label="Omeora home"><img src="/assets/logo.svg" alt="omeora, Bible study companion" width="158" height="30"></a>
+    <a href="/" aria-label="Omeora home"><img src="/assets/wordmark.svg" alt="omeora, Bible study companion" width="138" height="34"></a>
     <a class="btn btn-ghost" href="https://app.omeora.com/">Open the app</a>
   </div>
 </header>
@@ -175,36 +176,54 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <h2>Everything you need to read, understand and remember.</h2>
         <p>Study tools that go deep, made simple enough to open every morning.</p>
       </div>
-      <div class="features">
-        <article class="f reveal">
+      <div class="shows">
+        <article class="show f reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></div>
           <h3>Read with the setting</h3>
           <p>Every chapter opens with who wrote it, when, and what was happening. Tap Go Deeper for context, theology and questions to apply it.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/read.mp4" poster="/assets/clips/read.webp" muted loop playsinline preload="none" aria-label="Opening Genesis 1 and its Setting card"></video></div>
         </article>
-        <article class="f reveal">
+        <article class="show f reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="m14 13 3.5 6 3.5-6M15.2 16.5h4.6"/></svg></div>
           <h3>Hebrew and Greek</h3>
           <p>Tap any word to see the original, how to say it, what it means here, and where else it shows up. No seminary degree needed.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/hebrew.mp4" poster="/assets/clips/hebrew.webp" muted loop playsinline preload="none" aria-label="Tapping a word to see the Hebrew behind it"></video></div>
         </article>
-        <article class="f ai reveal">
+        <article class="show f ai reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
           <h3>Ask AI anything</h3>
           <p>Ask the questions you'd feel awkward asking out loud. Answers point you back to Scripture, with the verses to read for yourself.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/askai.mp4" poster="/assets/clips/askai.webp" muted loop playsinline preload="none" aria-label="Asking a question in Ask AI"></video></div>
         </article>
-        <article class="f reveal">
+        <article class="show f reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6M12 4v4"/><circle cx="12" cy="14" r="6"/><path d="M12 11v3l2 1.5"/></svg></div>
           <h3>Study methods that slow you down</h3>
           <p>Walk through a passage with SOAP, Prayerful reading or Inductive study, one gentle step at a time, so it moves from your head to your heart.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/methods.mp4" poster="/assets/clips/methods.webp" muted loop playsinline preload="none" aria-label="Choosing a study method for Mark 10:45"></video></div>
         </article>
-        <article class="f reveal">
+        <article class="show f reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.2-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.2 12C19 16.6 12 21 12 21z"/></svg></div>
           <h3>Hide the Word in your heart</h3>
           <p>Memorize verses with smart reviews that come back right before you'd forget, plus listening, first letters and fill in the blank.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/memory.mp4" poster="/assets/clips/memory.webp" muted loop playsinline preload="none" aria-label="Practicing John 3:16 with fill in the blanks"></video></div>
         </article>
-        <article class="f reveal">
+        <article class="show f reveal">
+          <div class="show-text">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 17.5a3 3 0 0 1 3-3h11M9 7.5h6M9 10.5h4"/></svg></div>
           <h3>A private journal</h3>
           <p>Write what God is showing you, keep your notes and saved answers in one place, and pick up right where you left off.</p>
+        </div>
+          <div class="mini"><video class="clip" data-src="/assets/clips/journal.mp4" poster="/assets/clips/journal.webp" muted loop playsinline preload="none" aria-label="Writing a journal entry and adding suggested verses"></video></div>
         </article>
       </div>
     </div>
@@ -258,7 +277,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 
 <footer>
   <div class="wrap foot">
-    <img src="/assets/logo.svg" alt="omeora" width="137" height="26">
+    <img src="/assets/wordmark.svg" alt="omeora" width="122" height="30">
     <nav aria-label="Footer">
       <a href="https://app.omeora.com/">Open the app</a>
       <a href="https://app.omeora.com/privacy">Privacy</a>
@@ -282,6 +301,16 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
     items.forEach(function(el){io.observe(el)});
   } else items.forEach(function(el){el.classList.add("in")});
+
+
+  var clips=document.querySelectorAll("video.clip");
+  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window&&!still){
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(v.src){v.pause()}})},{threshold:.35});
+    clips.forEach(function(v){co.observe(v)});
+  }
 
   var v=document.getElementById("film"),b=document.getElementById("sound"),wave=document.getElementById("wave");
   b.addEventListener("click",function(){
