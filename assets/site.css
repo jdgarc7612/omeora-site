@@ -184,6 +184,15 @@ footer{border-top:1px solid var(--line);padding:40px 0 calc(36px + env(safe-area
 .foot nav{display:grid;gap:8px}
 .foot a{text-decoration:none;color:var(--muted)}
 .foot a:hover{color:var(--text)}
+.foot-btn{padding:0;border:0;background:none;color:var(--muted);font:inherit;text-align:left;cursor:pointer}
+.foot-btn:hover{color:var(--text)}
+/* cookie choice */
+.consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:18px 20px;border-radius:18px;background:rgba(27,35,53,.97);border:1px solid rgba(243,238,228,.14);box-shadow:0 24px 60px -20px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.consent p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.consent a{color:var(--gold2)}
+.consent-btns{display:flex;gap:10px}
+.consent-btns .btn{flex:1;min-height:42px;padding:0 18px;font-size:14px}
+@media (min-width:640px){.consent{flex-direction:row;align-items:center}.consent-btns{flex:none}.consent-btns .btn{flex:none;min-width:104px}}
 
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}

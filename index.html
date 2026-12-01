@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-17V966FWCZ"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-17V966FWCZ');
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+var ID="G-17V966FWCZ",EU=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("consent","default",{analytics_storage:"denied",region:EU});
+var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var ask=/^(Europe|Arctic)\//.test(tz)||/^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+var m=document.cookie.match(/(?:^|; )omeora_consent=(granted|denied)/),c=m?m[1]:"";
+if(c)gtag("consent","update",{analytics_storage:c});
+gtag("js",new Date());gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var ga=window.omeoraGA={ask:ask,choice:c,load:function(){if(ga.loaded)return;ga.loaded=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}};
+if(c==="granted"||(!ask&&c!=="denied"))ga.load();
+})();
 </script>
 <title>Omeora: The Bible study app for everyday believers</title>
 <meta name="description" content="Omeora is a Bible study app for everyday believers. See the setting behind every chapter, tap any word for the Hebrew and Greek, ask questions answered with Scripture, and build a daily habit in the Word.">
@@ -35,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Omeora", "alternateName": "Omeora: Bible study companion", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Bible study app", "operatingSystem": "Web, iOS, Android (in the browser)", "url": "https://omeora.com/", "image": "https://omeora.com/og-image.png", "description": "A Bible study app for everyday believers: the setting behind every chapter, Hebrew and Greek word study, guided study methods, Ask AI grounded in Scripture, verse memorization and a private journal.", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Omeora", "url": "https://omeora.com/", "logo": "https://omeora.com/apple-touch-icon.png"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Omeora", "url": "https://omeora.com/"}</script>
@@ -308,10 +316,11 @@
         <a href="https://app.omeora.com/">Sign in</a>
         <a href="https://app.omeora.com/privacy">Privacy</a>
         <a href="https://app.omeora.com/terms">Terms</a>
+        <button type="button" class="foot-btn" data-cookie-settings>Cookie settings</button>
       </nav>
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>

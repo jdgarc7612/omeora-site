@@ -34,6 +34,26 @@
     });
   }
 
+  // Cookie choice (EU, EEA, UK and Swiss time zones are asked first; see GA_HEAD in tools/build.py).
+  var ga=window.omeoraGA,banner=null;
+  function choose(v){
+    var host=location.hostname,on=/(^|\.)omeora\.com$/.test(host);
+    document.cookie="omeora_consent="+v+"; Max-Age=31536000; Path=/; SameSite=Lax"+(on?"; Domain=omeora.com; Secure":"");
+    if(window.gtag)gtag("consent","update",{analytics_storage:v});
+    if(ga){ga.choice=v;if(v==="granted")ga.load()}
+    if(banner){banner.remove();banner=null}
+  }
+  function showConsent(){
+    if(banner)return;
+    banner=document.createElement("div");
+    banner.className="consent";banner.setAttribute("role","region");banner.setAttribute("aria-label","Cookie choice");
+    banner.innerHTML='<p>We use Google Analytics cookies to see how people find Omeora. No ads, and we never sell your data. <a href="https://app.omeora.com/privacy">Privacy</a></p><div class="consent-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-ghost" data-c="granted">Accept</button></div>';
+    banner.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c)choose(c)});
+    document.body.appendChild(banner);
+  }
+  if(ga&&ga.ask&&!ga.choice)showConsent();
+  document.querySelectorAll("[data-cookie-settings]").forEach(function(b){b.addEventListener("click",showConsent)});
+
   var form=document.getElementById("join-form");
   if(!form)return;
   var msg=document.getElementById("msg"),input=document.getElementById("email");

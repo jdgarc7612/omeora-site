@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-17V966FWCZ"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-17V966FWCZ');
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+var ID="G-17V966FWCZ",EU=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("consent","default",{analytics_storage:"denied",region:EU});
+var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var ask=/^(Europe|Arctic)\//.test(tz)||/^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+var m=document.cookie.match(/(?:^|; )omeora_consent=(granted|denied)/),c=m?m[1]:"";
+if(c)gtag("consent","update",{analytics_storage:c});
+gtag("js",new Date());gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var ga=window.omeoraGA={ask:ask,choice:c,load:function(){if(ga.loaded)return;ga.loaded=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}};
+if(c==="granted"||(!ask&&c!=="denied"))ga.load();
+})();
 </script>
 <title>SOAP Bible study method: how to do it, step by step · Omeora</title>
 <meta name="description" content="Learn the SOAP Bible study method (Scripture, Observation, Application, Prayer) and do it step by step in Omeora, with gentle hints that point you back to the text. Also try Prayerful reading and Inductive study.">
@@ -35,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Omeora", "item": "https://omeora.com/"}, {"@type": "ListItem", "position": 2, "name": "SOAP Bible study", "item": "https://omeora.com/soap-bible-study/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SOAP Bible study method: how to do it, step by step · Omeora", "description": "Learn the SOAP Bible study method (Scripture, Observation, Application, Prayer) and do it step by step in Omeora, with gentle hints that point you back to the text. Also try Prayerful reading and Inductive study.", "url": "https://omeora.com/soap-bible-study/", "isPartOf": {"@type": "WebSite", "name": "Omeora", "url": "https://omeora.com/"}, "dateModified": "2026-11-30"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the SOAP Bible study method?", "acceptedAnswer": {"@type": "Answer", "text": "SOAP is a four-step way to study a Bible passage: Scripture (read it and write down what stands out), Observation (notice what it says), Application (what it means for your life) and Prayer (respond to God). It's simple enough for beginners and works for any passage."}}, {"@type": "Question", "name": "How long does a SOAP study take?", "acceptedAnswer": {"@type": "Answer", "text": "Most people take 10 to 20 minutes for a short passage. It's meant to be done slowly, one step at a time."}}, {"@type": "Question", "name": "Does the AI write my study for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hints point you to something in the passage and ask a question or two, so you do the noticing and applying yourself. Reflect with AI only responds after you've written your own answers."}}]}</script>
@@ -133,10 +141,11 @@
         <a href="https://app.omeora.com/">Sign in</a>
         <a href="https://app.omeora.com/privacy">Privacy</a>
         <a href="https://app.omeora.com/terms">Terms</a>
+        <button type="button" class="foot-btn" data-cookie-settings>Cookie settings</button>
       </nav>
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
