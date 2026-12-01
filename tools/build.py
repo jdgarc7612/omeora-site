@@ -40,6 +40,13 @@ def head(title, desc, path, extra_ld):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-17V966FWCZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-17V966FWCZ');
+</script>
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
