@@ -31,6 +31,26 @@ PAGES = [
  ("bible-verse-memorization", "Bible verse memorization", "Hide the Word in your heart"),
 ]
 
+# Google Analytics with Consent Mode v2. Visitors whose time zone is in Europe are asked first
+# (site.js shows the banner) and GA only loads on their yes. Google also defaults analytics to
+# denied for EEA, UK and Swiss IPs. Ads storage is always denied.
+GA_HEAD = r'''<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+var ID="G-17V966FWCZ",EU=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+gtag("consent","default",{analytics_storage:"denied",region:EU});
+var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var ask=/^(Europe|Arctic)\//.test(tz)||/^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(tz);
+var m=document.cookie.match(/(?:^|; )omeora_consent=(granted|denied)/),c=m?m[1]:"";
+if(c)gtag("consent","update",{analytics_storage:c});
+gtag("js",new Date());gtag("config",ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+var ga=window.omeoraGA={ask:ask,choice:c,load:function(){if(ga.loaded)return;ga.loaded=1;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}};
+if(c==="granted"||(!ask&&c!=="denied"))ga.load();
+})();
+</script>
+'''
+
 def head(title, desc, path, extra_ld):
     url = BASE + path
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in extra_ld)
@@ -40,14 +60,7 @@ def head(title, desc, path, extra_ld):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-17V966FWCZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){{dataLayer.push(arguments);}}
-  gtag('js', new Date());
-  gtag('config', 'G-17V966FWCZ');
-</script>
-<title>{t}</title>
+{GA_HEAD}<title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#11161F">
@@ -72,7 +85,7 @@ def head(title, desc, path, extra_ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 {ld}
 </head>
 <body>
@@ -110,11 +123,12 @@ FOOT = f'''
         <a href="{APP}">Sign in</a>
         <a href="{APP}privacy">Privacy</a>
         <a href="{APP}terms">Terms</a>
+        <button type="button" class="foot-btn" data-cookie-settings>Cookie settings</button>
       </nav>
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body>
 </html>
 '''
