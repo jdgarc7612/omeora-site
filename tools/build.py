@@ -12,6 +12,7 @@ ICONS = {
  "hebrew": '<path d="M4 7V5h10v2M9 5v14M6.5 19h5"/><path d="m14 13 3.5 6 3.5-6M15.2 16.5h4.6"/>',
  "askai": '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
  "methods": '<path d="M9 4h6M12 4v4"/><circle cx="12" cy="14" r="6"/><path d="M12 11v3l2 1.5"/>',
+ "studies": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5zM15 7h2.5M15 10h2.5"/>',
  "memory": '<path d="M12 21s-7-4.4-9.2-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.2 12C19 16.6 12 21 12 21z"/>',
  "journal": '<path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 17.5a3 3 0 0 1 3-3h11M9 7.5h6M9 10.5h4"/>',
 }
@@ -85,7 +86,7 @@ def head(title, desc, path, extra_ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {ld}
 </head>
 <body>
@@ -128,7 +129,7 @@ FOOT = f'''
     </div>
   </div>
 </footer>
-<script src="/assets/site.js?v=4" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 </body>
 </html>
 '''
@@ -152,9 +153,9 @@ def faq_ld(items):
 FEATURES = [
  dict(k="read", title="Read with the setting", page="bible-chapter-context", more="How chapter context works",
       p="Every chapter of all 66 books opens with a Setting card: who wrote it, when, and what was going on.",
-      ticks=["Go Deeper for background, key themes and questions to live it out",
-             "Cross-references and section headings as you read",
-             "Three free translations: BSB, WEB and KJV"],
+      ticks=["Maps for the Gospels and Acts: tap a place to see what happened there",
+             "Go Deeper for background, key themes and questions to live it out",
+             "Cross-references and three free translations: BSB, WEB and KJV"],
       label="Opening Genesis 1 and its Setting card"),
  dict(k="hebrew", title="Hebrew and Greek", page="hebrew-greek-word-study", more="How word study works",
       p="Tap any word in any verse to see the Hebrew or Greek behind the English.",
@@ -174,6 +175,14 @@ FEATURES = [
              "Reflect with AI on what you wrote",
              "Every study saved so you can come back to it"],
       label="Choosing a study method for Mark 10:45"),
+ dict(k="studies", title="Guided studies, one day at a time", more=None, wide=True,
+      p="13 guided studies, each 5 to 8 days, from Meet Jesus in John to Peace for Anxious Hearts. Every day is a short passage and two questions to sit with.",
+      ticks=["Each study has its own illustrated cover",
+             "An info page shows what to expect before you start",
+             "Save one for later and pick up where you left off"],
+      covers=[("meet-jesus-john","Meet Jesus in John"),("psalms-of-comfort","Psalms of Comfort"),
+              ("big-story","The Big Story of the Bible"),("peace-anxious-hearts","Peace for Anxious Hearts"),
+              ("sermon-on-the-mount","The Sermon on the Mount"),("who-god-says","Who God Says You Are")]),
  dict(k="memory", title="Hide the Word in your heart", page="bible-verse-memorization", more="How verse memorization works",
       p="Memorize verses with reviews timed to come back right before you'd forget.",
       ticks=["Listen, first letters and fill in the blank",
@@ -181,7 +190,7 @@ FEATURES = [
              "A daily review reminder, if you want one"],
       label="Practicing John 3:16 with fill in the blanks"),
  dict(k="journal", title="A private journal", more=None,
-      p="Write what God is showing you, in one place that's only yours.",
+      p="Write what God is showing you, in one place that's only yours. Come back to a verse and your notes, highlights and Ask AI answers are waiting there, like the margins of a paper Bible.",
       ticks=["Suggest verses that speak to an entry",
              "Your notes, highlights and saved answers together",
              "Saved to your account, so it's there on every device"],
@@ -196,6 +205,13 @@ def feature_card(f):
     elif f.get("href"):
         link = f'<a class="more" href="{f["href"]}">{html.escape(f["more"])} <span aria-hidden="true">→</span></a>'
     ai = " ai" if f.get("ai") else ""
+    if f.get("wide"):
+        ai += " wide"
+        media = '<ul class="covers">' + "".join(
+            f'<li><img src="/assets/covers/{c}.jpg" width="480" height="270" loading="lazy" alt=""><span>{html.escape(t)}</span></li>'
+            for c, t in f["covers"]) + "</ul>"
+    else:
+        media = clip(f["k"], f["label"])
     return f'''        <article class="show f{ai} reveal">
           <div>
             {icon(f["k"])}
@@ -204,14 +220,14 @@ def feature_card(f):
             <ul class="ticks">{ticks}</ul>
             {link}
           </div>
-          {clip(f["k"], f["label"])}
+          {media}
         </article>'''
 
 HOME_FAQ = [
  ("What is Omeora?",
-  "<p>Omeora is a Bible study app for everyday believers. It shows you the setting behind every chapter, lets you tap any word to see the Hebrew or Greek, answers your questions with Scripture, walks you through guided study methods, helps you memorize verses and keeps a private journal. It runs in your web browser on any phone, tablet or computer.</p>"),
+  "<p>Omeora is a Bible study app for everyday believers. It shows you the setting behind every chapter, lets you tap any word to see the Hebrew or Greek, answers your questions with Scripture, walks you through guided studies and study methods, maps the places in the Gospels and Acts, helps you memorize verses and keeps a private journal. It runs in your web browser on any phone, tablet or computer.</p>"),
  ("Is Omeora free?",
-  "<p>Yes. Reading, Setting cards, Hebrew and Greek, study methods, memorization and the journal are all free, along with 5 Ask AI questions a day. Omeora Plus, for $4.99 a month or $39.99 a year, will add more Ask AI each day. It isn't available yet.</p>"),
+  "<p>Yes. Reading, Setting cards, maps, Hebrew and Greek, guided studies, study methods, memorization and the journal are all free, along with 5 Ask AI questions a day. Omeora Plus, for $4.99 a month or $39.99 a year, will add more Ask AI each day. It isn't available yet.</p>"),
  ("Which Bible translations does Omeora use?",
   "<p>Omeora has three free translations: the Berean Standard Bible (BSB), the World English Bible (WEB) and the King James Version (KJV). The Hebrew and Greek word study follows the BSB.</p>"),
  ("How accurate is Omeora's AI?",
@@ -236,7 +252,7 @@ def build_home():
        "alternateName": "Omeora: Bible study companion", "applicationCategory": "EducationalApplication",
        "applicationSubCategory": "Bible study app", "operatingSystem": "Web, iOS, Android (in the browser)",
        "url": BASE + "/", "image": BASE + "/og-image.png",
-       "description": "A Bible study app for everyday believers: the setting behind every chapter, Hebrew and Greek word study, guided study methods, Ask AI grounded in Scripture, verse memorization and a private journal.",
+       "description": "A Bible study app for everyday believers: the setting behind every chapter, Hebrew and Greek word study, guided studies and study methods, Ask AI grounded in Scripture, verse memorization and a private journal.",
        "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}]},
       {"@context": "https://schema.org", "@type": "Organization", "name": "Omeora", "url": BASE + "/",
        "logo": BASE + "/apple-touch-icon.png"},
