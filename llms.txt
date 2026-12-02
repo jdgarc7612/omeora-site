@@ -5,6 +5,9 @@
 - Every chapter of all 66 books opens with a Setting card (who wrote it, when, to whom, what was happening) and Go Deeper notes.
 - Tap any word to see the Hebrew, Aramaic or Greek behind the English, with meaning, form and where else it appears (follows the Berean Standard Bible).
 - Ask AI answers questions about Scripture, cites every verse it uses, treats the Bible as the final standard and presents disputed questions fairly. 5 free questions a day.
+- Maps of the places in the Gospels and Acts; tap a place to see what happened there.
+- 13 guided studies of 5 to 8 days, each with an illustrated cover and an info page.
+- Your notes, highlights and saved Ask AI answers show again when you return to a verse.
 - Guided study methods: SOAP, Prayerful reading and Inductive study, with hints that point back to the text.
 - Verse memorization with spaced-repetition reviews, and a private journal.
 - Translations: BSB, WEB and KJV.
