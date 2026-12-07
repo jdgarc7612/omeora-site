@@ -1,0 +1,80 @@
+@font-face {
+  font-family: Text;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/lato-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Text;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/lato-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Page;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/newsreader-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Page;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/newsreader-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root{font-synthesis:none}
+:focus-visible{outline:3px solid #815039;outline-offset:3px;box-shadow:0 0 0 2px #fff6e7}
+a,button,summary,input{scroll-margin-top:18px}
+.skip-link{position:absolute;top:10px;left:12px;z-index:20;transform:translateY(-180%);padding:12px;background:#fff6e7;color:#201c18;font-weight:bold}
+.skip-link:focus{transform:none}
+.jump-anchor{position:absolute;inset:0 auto auto 0}
+#nudges,#study,#ora,#join{position:relative}
+a.read-more,.tileCopy a,.mini a,.study-note a{text-decoration:underline;text-underline-offset:.22em}
+.read-more{display:inline-block;margin-top:12px;font-weight:700}
+#listen{margin-left:auto;margin-right:auto;width:min(calc(100% - 32px),1080px)}
+.study-note{margin-top:15px;color:#54463a;font-size:.92rem}
+.ai-footnote{font-size:.85rem!important}
+.home-layout .end button,.guide-layout .bottom button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline}
+#join-form{margin-top:22px;display:flex;max-width:36rem;margin-inline:auto;gap:8px;flex-wrap:wrap;justify-content:center;text-align:left}
+#join-form .email-label{flex:0 0 100%;font-weight:700;color:#fff4e7}
+#join-form #email{flex:1 1 14rem;min-width:0;padding:12px;font:inherit;background:#fff9ee;color:#211b17;border:2px solid transparent;border-radius:6px;min-height:44px}
+#join-form button{margin:0;cursor:pointer;border:0;min-height:44px;font:700 15px Text,system-ui,sans-serif}
+#join-form [aria-invalid="true"]{border-color:#ab311d}
+#join-form button:disabled{opacity:.75;cursor:wait}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.join-privacy a{text-decoration:underline}
+.msg:empty{display:none}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px;color:#f6e6d2;font-size:.82rem}
+.breadcrumb a,.reference a,.legal a{text-decoration:underline;text-underline-offset:.18em}
+.reference{padding-block:20px 35px;color:inherit}
+.reference details{max-width:49rem}
+.reference p,.reference li{font:16px/1.65 Text,system-ui,sans-serif}
+.reference ul,.reference ol{padding-left:25px}
+.reference h2{font-size:clamp(25px,4vw,38px)}
+.reference summary{cursor:pointer;font-weight:700;padding:8px 0}
+.legal{max-width:min(46rem,calc(100% - 36px));padding-block:32px 55px}
+.legal h1{font-size:clamp(40px,7vw,65px)}
+.legal h2{margin-top:24px}
+.switcher a[aria-current="page"]{color:#ffebcc;border-color:#f4cd98;background:#46382e}
+@media(max-width:740px){.home-layout .head nav{display:flex!important;flex-wrap:wrap;justify-content:flex-end}.home-layout .head nav a:not(.nav-cta){display:none}.bottom .related{flex-wrap:wrap}.switcher a{min-height:36px;display:grid;place-items:center}}
+@media(max-width:740px){
+ .home-layout .head nav a.primary-study{display:inline-flex;align-items:center;min-height:40px;font-size:.81rem}
+ .home-layout .head nav a.nav-cta,.guide-layout .navpair .button{min-height:40px;display:inline-flex;align-items:center}
+ .home-layout .hero .lede,.guide-layout .heroDeck .lede{font-size:1rem}
+ .home-layout .join p,.guide-layout .join p,.guide-layout .example p,.guide-layout .paper .detail,.guide-layout .steps p{font-size:.95rem}
+}
+
+.demo-nudge{padding:clamp(16px,3vw,30px);border-radius:8px;background:#f8f1e6;color:#30251d;border:1px solid #cdb69d}
+.demo-tag{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;color:#744c2e}
+.demo-nudge .demo-title{font:500 clamp(24px,3vw,32px)/1.1 Page,Georgia,serif;margin:12px 0}
+.demo-time,.demo-choices{margin:8px 0 0;font-size:.95rem;color:#514032}
+.demo-choices{padding-top:12px;border-top:1px solid #cdb69d}
+.footer nav a,.end nav a,.end .footLinks a,.bottom .related a{display:inline-flex;align-items:center;min-height:32px}
