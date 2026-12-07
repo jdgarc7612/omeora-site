@@ -86,7 +86,7 @@ def head(title, desc, path, extra_ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 {ld}
 </head>
 <body>
@@ -95,6 +95,7 @@ def head(title, desc, path, extra_ld):
     <a href="/" aria-label="Omeora home"><img src="/assets/wordmark.svg" alt="omeora, Bible study companion" width="138" height="34"></a>
     <nav aria-label="Main">
       <a class="lnk" href="/#features">Features</a>
+      <a class="lnk" href="/#nudges">Nudges</a>
       <a class="lnk" href="/#ai">How the AI works</a>
       <a class="lnk" href="/#faq">FAQ</a>
       <a class="btn btn-gold" href="/#join">Get early access</a>
@@ -165,7 +166,7 @@ FEATURES = [
       label="Tapping a word to see the Hebrew behind it"),
  dict(k="askai", title="Ask AI anything", ai=True, href="#ai", more="How the AI stays grounded",
       p="Ask the questions you'd feel awkward asking out loud, about the verse in front of you or anything in Scripture.",
-      ticks=["Cites every verse it uses, so you can read them yourself",
+      ticks=["Every verse Ora cites opens in your Bible, so you can check it",
              "Fair on questions Christians disagree about",
              "5 free questions a day"],
       label="Asking a question in Ask AI"),
@@ -225,13 +226,15 @@ def feature_card(f):
 
 HOME_FAQ = [
  ("What is Omeora?",
-  "<p>Omeora is a Bible study app for everyday believers. It shows you the setting behind every chapter, lets you tap any word to see the Hebrew or Greek, answers your questions with Scripture, walks you through guided studies and study methods, maps the places in the Gospels and Acts, helps you memorize verses and keeps a private journal. It runs in your web browser on any phone, tablet or computer.</p>"),
+  "<p>Omeora is a Bible study app for everyday believers. It shows you the setting behind every chapter, lets you tap any word to see the Hebrew or Greek, answers your questions with Scripture, walks you through guided studies and study methods, maps the places in the Gospels and Acts, helps you memorize verses and keeps a private journal. You can also save a nudge you felt, in your own words. It runs in your web browser on any phone, tablet or computer.</p>"),
  ("Is Omeora free?",
   "<p>Yes. Reading, Setting cards, maps, Hebrew and Greek, guided studies, study methods, memorization and the journal are all free, along with 5 Ask AI questions a day. Omeora Plus, for $4.99 a month or $39.99 a year, will add more Ask AI each day. It isn't available yet.</p>"),
  ("Which Bible translations does Omeora use?",
   "<p>Omeora has three free translations: the Berean Standard Bible (BSB), the World English Bible (WEB) and the King James Version (KJV). The Hebrew and Greek word study follows the BSB.</p>"),
- ("How accurate is Omeora's AI?",
-  "<p>Ask AI is built to stay grounded in Scripture. It cites every verse it uses so you can read them yourself, never invents a reference, treats the Bible as the final standard, and says plainly when an idea goes beyond the text. On questions faithful Christians disagree about, it lays out the main views and the passages behind each. Like any AI it can still make mistakes, so read the verses it gives you and talk big questions through with your pastor or church.</p>"),
+ ("Can I check the verses Ora cites?",
+  "<p>Yes. Every verse Ora cites opens right in your Bible, so you can check it for yourself. Ora treats the Bible as the final standard and says plainly when an idea goes beyond the text. On questions faithful Christians disagree about, it lays out the main views and the passages behind each. Ora can still be wrong, so read the verses and talk big questions through with your pastor or church.</p>"),
+ ("What is a nudge?",
+  "<p>A nudge is a prompting you felt from the Holy Spirit, saved in your own words in one line, with a time you pick to be reminded. Later you mark it Did it, Not yet, or Let it go. There are no streaks and no guilt. The prompting is yours: Omeora and Ora never tell you what God is saying.</p>"),
  ("Who is Omeora for?",
   "<p>Everyday Christians, whether you're just starting to read the Bible or have read it for years. You don't need to be a pastor or a scholar. If you've ever finished a chapter and wondered what it meant, Omeora is for you.</p>"),
  ("Does Omeora work on my phone?",
@@ -252,7 +255,7 @@ def build_home():
        "alternateName": "Omeora: Bible study companion", "applicationCategory": "EducationalApplication",
        "applicationSubCategory": "Bible study app", "operatingSystem": "Web, iOS, Android (in the browser)",
        "url": BASE + "/", "image": BASE + "/og-image.png",
-       "description": "A Bible study app for everyday believers: the setting behind every chapter, Hebrew and Greek word study, guided studies and study methods, Ask AI grounded in Scripture, verse memorization and a private journal.",
+       "description": "A Bible study app for everyday believers. Understand Scripture and live out what you believe: the setting behind every chapter, Hebrew and Greek word study, guided studies and study methods, Ask AI with every cited verse opening in your Bible, nudges you save in your own words, verse memorization and a private journal.",
        "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}]},
       {"@context": "https://schema.org", "@type": "Organization", "name": "Omeora", "url": BASE + "/",
        "logo": BASE + "/apple-touch-icon.png"},
@@ -260,7 +263,7 @@ def build_home():
       faq_ld(HOME_FAQ),
     ]
     out = head("Omeora: The Bible study app for everyday believers",
-               "Omeora is a Bible study app for everyday believers. See the setting behind every chapter, tap any word for the Hebrew and Greek, ask questions answered with Scripture, and build a daily habit in the Word.",
+               "Omeora is a Bible study app for everyday believers. Understand Scripture. Live out what you believe. See the setting behind every chapter, tap any word for the Hebrew and Greek, and open any verse Ora cites so you can check it.",
                "/", ld)
     out += f'''
 <main>
@@ -268,8 +271,8 @@ def build_home():
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">For everyday believers</p>
-        <h1>The Bible study app that helps you <em>understand what you read.</em></h1>
-        <p class="lede">Omeora shows you the world behind every chapter, opens up the Hebrew and Greek, answers your honest questions with Scripture, and helps you build a daily habit in the Word.</p>
+        <h1>Understand Scripture. <em>Live out what you believe.</em></h1>
+        <p class="lede">A Bible study app that helps you understand what you read.</p>
         <div class="ctas">
           <a class="btn btn-gold" href="#join">Get early access</a>
           <a class="btn btn-ghost" href="#features">See what's inside</a>
@@ -300,15 +303,36 @@ def build_home():
     </div>
   </section>
 
+  <section id="nudges">
+    <div class="wrap nudge">
+      <div class="nudge-copy reveal">
+        <p class="eyebrow">Nudges</p>
+        <h2>A nudge you felt.</h2>
+        <p>Save a prompting you felt from the Holy Spirit, to do something or to hold back, in one line of your own words. Pick a time to be reminded, then mark it Did it, Not yet, or Let it go, with no streaks and no guilt.</p>
+        <p>The prompting is yours: Omeora and Ora never tell you what God is saying.</p>
+      </div>
+      <figure class="nudge-card reveal">
+        <p class="nudge-kicker">Example</p>
+        <p class="nudge-line">Invite my neighbor to church</p>
+        <p class="nudge-when">Saturday morning</p>
+        <div class="nudge-actions">
+          <span>Did it</span>
+          <span>Not yet</span>
+          <span>Let it go</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
   <section id="ai" class="ai-sec">
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow">How the AI works</p>
         <h2>An AI study partner that <em>points you back to the Bible.</em></h2>
-        <p>Ask AI is there to help you understand Scripture, not to replace it. Here's how it's built to stay grounded.</p>
+        <p>Ora, in Ask AI, is there to help you understand Scripture, not to replace it. Here's how it's built to stay grounded.</p>
       </div>
       <div class="grid2">
-        <div class="card reveal"><p class="num">01</p><h3>Scripture first</h3><p>Every answer cites the verses it draws on, so you can open them and read them yourself. It never makes up a verse or a reference.</p></div>
+        <div class="card reveal"><p class="num">01</p><h3>Scripture first</h3><p>Every verse Ora cites opens right in your Bible, so you can check it for yourself.</p></div>
         <div class="card reveal"><p class="num">02</p><h3>The Bible is the final standard</h3><p>When an answer leans on tradition or scholarship beyond the text, it says so plainly. Its baseline is the historic faith of the Apostles' Creed.</p></div>
         <div class="card reveal"><p class="num">03</p><h3>Fair on open questions</h3><p>On things faithful Christians disagree about, like baptism or the end times, it lays out the main views and the passages behind each instead of picking a side.</p></div>
         <div class="card reveal"><p class="num">04</p><h3>It doesn't do the study for you</h3><p>In a study, hints point you to something in the passage so you do the noticing. For big life questions, it encourages you to talk with your pastor and church.</p></div>
