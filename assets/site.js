@@ -2,6 +2,37 @@
   'use strict';
   const isProduction = location.origin === 'https://omeora.com';
 
+  const menu = document.querySelector('.mobile-menu');
+  if (menu) {
+    const toggle = menu.querySelector('summary');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = new URL(link.href);
+      if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+        const section = document.getElementById(url.hash.slice(1))?.closest('section');
+        menu.open = false;
+        if (section) {
+          section.setAttribute('tabindex', '-1');
+          requestAnimationFrame(() => section.focus({preventScroll:true}));
+        }
+      }
+    });
+    window.matchMedia('(max-width: 767px) and (orientation: portrait)').addEventListener?.('change', (event) => {
+      if (!event.matches) menu.open = false;
+    });
+  }
+
   const form = document.querySelector('#join-form');
   if (!form) return;
   const input = form.elements.email, msg = document.querySelector('#msg'), button = form.querySelector('button');

@@ -91,3 +91,37 @@ a.read-more,.tileCopy a,.mini a,.study-note a{font-weight:700;text-decoration:no
 .demo-time,.demo-choices{margin:8px 0 0;font-size:.95rem;color:#514032}
 .demo-choices{padding-top:12px;border-top:1px solid #cdb69d}
 .footer nav a,.end nav a,.end .footLinks a,.bottom .related a{display:inline-flex;align-items:center;min-height:32px}
+
+/* Only narrow, portrait screens replace the horizontal navigation. */
+.mobile-menu{display:none}
+@media(max-width:767px) and (orientation:portrait){
+ .home-layout .head .wide-nav,.guide-layout .top .navpair,.guide-layout .top .switcher{display:none!important}
+ .home-layout .head,.guide-layout .top>.nav{position:relative;z-index:10;gap:12px}
+ .mobile-menu{display:block;margin-inline-start:auto;color:#f8eee0}
+ .mobile-menu summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:.45rem;
+  min-width:44px;min-height:44px;padding:0 .7rem;border:1px solid #a98c666e;border-radius:7px;
+  color:#f8e6ca;font-weight:700;font-size:.9rem;cursor:pointer}
+ .mobile-menu summary::-webkit-details-marker{display:none}
+ .mobile-menu summary::marker{content:""}
+ .mobile-menu summary svg{flex:none}
+ .mobile-menu .menu-close,.mobile-menu[open] .menu-bars{display:none}
+ .mobile-menu[open] .menu-close{display:block}
+ .mobile-menu:not([open]) .mobile-menu-panel{display:none!important}
+ .home-layout .head .mobile-menu[open] .mobile-menu-panel,.guide-layout .mobile-menu[open] .mobile-menu-panel{
+  position:absolute;z-index:1;inset-inline:0;inset-block-start:calc(100% + 5px);display:grid!important;
+  gap:4px;justify-content:stretch;align-items:stretch;padding:12px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;
+  overscroll-behavior:contain;background:#1b2431;border:1px solid #a98c6670;border-radius:10px;
+  box-shadow:0 16px 35px #090e17aa;color:#f8eee0
+ }
+ .mobile-menu-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+ .home-layout .head .mobile-menu-panel a,.guide-layout .mobile-menu-panel a{
+  display:flex!important;align-items:center;min-height:44px;padding:6px 9px;border-radius:5px;
+  color:inherit;font-size:.92rem;text-decoration:none;line-height:1.25
+ }
+ .mobile-menu-panel a:active,.mobile-menu-panel a[aria-current="page"]{background:#36404e}
+ .home-layout .head .mobile-menu-panel .mobile-menu-cta,.guide-layout .mobile-menu-panel .mobile-menu-cta{
+  justify-content:center;background:#e2bb82;color:#271f16;font-weight:700;margin-top:4px
+ }
+ .mobile-menu-label{border-top:1px solid #a98c6670;padding:9px 9px 0;margin:5px 0 0;color:#ead0ad;font-size:.75rem;
+  font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+}

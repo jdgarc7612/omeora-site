@@ -54,6 +54,8 @@ for url in urls + [origin+'/404.html']:
     path = parsed.path
     data = root/(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
     source = data.read_text()
+    assert source.count('<details class="mobile-menu">') == 1, path
+    assert '<nav class="mobile-menu-panel" aria-label="Mobile navigation">' in source, path
     assert 'New page concept' not in source and 'nudge.webp' not in source, path
     assert 'googletagmanager.com' not in source and 'google-analytics.com' not in source, path
     page = routes[path] = Page(source)
