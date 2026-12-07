@@ -1,75 +1,119 @@
-(function(){
-  var SUPABASE_URL="https://vhdgzetrzcypkanpqzrz.supabase.co";
-  var SUPABASE_KEY="sb_publishable_kBjO_LNoqUfizTNbOVXKQw_dgB4PyVF";
-
-  var header=document.querySelector("header");
-  function onScroll(){header.classList.toggle("scrolled",window.scrollY>8)}
-  onScroll();window.addEventListener("scroll",onScroll,{passive:true});
-
-  var items=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
-    items.forEach(function(el){io.observe(el)});
-  } else items.forEach(function(el){el.classList.add("in")});
-
-  var clips=document.querySelectorAll("video.clip");
-  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if("IntersectionObserver" in window&&!still){
-    var co=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-      if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}var p=v.play();if(p&&p.catch)p.catch(function(){})}
-      else if(v.src){v.pause()}})},{threshold:.35});
-    clips.forEach(function(v){co.observe(v)});
+(function () {
+  'use strict';
+  const GA = 'G-17V966FWCZ';
+  const KEY = 'omeora_site_analytics_v1';
+  const isProduction = location.origin === 'https://omeora.com';
+  const isSecure = location.protocol === 'https:';
+  const privacySignal = () => navigator.globalPrivacyControl === true;
+  const optOutFlag = 'ga-disable-' + GA;
+  let loaded = false;
+  function choice() {
+    try { return localStorage.getItem(KEY); } catch (_) { return null; }
   }
-
-  var v=document.getElementById("film"),b=document.getElementById("sound");
-  if(v&&b){
-    var wave=document.getElementById("wave");
-    b.addEventListener("click",function(){
-      var on=v.muted;
-      v.muted=!on;
-      if(on){v.currentTime=0;v.play()}
-      b.setAttribute("aria-pressed",on?"true":"false");
-      b.querySelector("span").textContent=on?"Sound off":"Sound on";
-      wave.setAttribute("d",on?"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13":"m22 9-6 6M16 9l6 6");
+  function remember(value) {
+    try { localStorage.setItem(KEY, value); } catch (_) { /* block by default on the next page */ }
+  }
+  function optionalAnalytics() {
+    if (loaded || !isProduction || privacySignal()) return;
+    loaded = true;
+    window[optOutFlag] = false;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'
     });
+    gtag('js', new Date());
+    let referrer = '';
+    try { referrer = new URL(document.referrer).origin; } catch (_) {}
+    // Do not report query strings, form fields, or fragment contents.
+    gtag('config', GA, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      send_page_view: false, cookie_domain: 'none', cookie_prefix: 'omeora_site'
+    });
+    gtag('event','page_view',{
+      page_location: location.origin + location.pathname,
+      page_referrer: referrer
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.append(script);
   }
+  function disableAnalytics() {
+    window[optOutFlag] = true;
+    for (const entry of document.cookie.split(';')) {
+      const key = entry.split('=')[0].trim();
+      if (/^omeora_site_ga(?:_|$)/.test(key)) {
+        document.cookie = key+'=; Max-Age=0; Path=/; SameSite=Lax'+(isSecure?'; Secure':'');
+      }
+    }
+  }
+  if (choice() === 'granted' && !privacySignal()) optionalAnalytics();
+  else disableAnalytics();
+  const dialog = document.createElement('dialog');
+  dialog.className = 'consent-dialog';
+  dialog.setAttribute('aria-labelledby','cookie-heading');
+  dialog.innerHTML = '<h2 id="cookie-heading">Cookie settings</h2><p id="cookie-info"></p><p><a href="/privacy/">Website privacy</a></p><form method="dialog"><button value="denied">Keep analytics off</button><button value="granted">Allow analytics</button><button value="close" data-close>Close</button></form>';
+  document.body.append(dialog);
+  function openSettings(modal) {
+    if (dialog.open) dialog.close();
+    dialog.returnValue = '';
+    dialog.querySelector('#cookie-info').textContent = privacySignal() ?
+      'Analytics is off because your browser sends a Global Privacy Control signal.' :
+      'Help us understand which pages people use. Analytics is optional and off unless you allow it. Current setting: '+
+        (choice()==='granted'?'on.':'off.');
+    dialog.querySelector('[value="granted"]').disabled = privacySignal();
+    if (modal) dialog.showModal(); else dialog.show();
+  }
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    const selected = dialog.returnValue;
+    if (selected === 'denied') {
+      remember('denied'); disableAnalytics();
+    } else if (selected === 'granted' && !privacySignal()) {
+      remember('granted');
+      if (loaded) window[optOutFlag] = false; else optionalAnalytics();
+    }
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach((button) => {
+    button.addEventListener('click', () => openSettings(true));
+  });
+  // No automatic pop-up: analytics is already off. Choices remain available in each footer.
 
-  // Cookie choice (EU, EEA, UK and Swiss time zones are asked first; see GA_HEAD in tools/build.py).
-  var ga=window.omeoraGA,banner=null;
-  function choose(v){
-    var host=location.hostname,on=/(^|\.)omeora\.com$/.test(host);
-    document.cookie="omeora_consent="+v+"; Max-Age=31536000; Path=/; SameSite=Lax"+(on?"; Domain=omeora.com; Secure":"");
-    if(window.gtag)gtag("consent","update",{analytics_storage:v});
-    if(ga){ga.choice=v;if(v==="granted")ga.load()}
-    if(banner){banner.remove();banner=null}
-  }
-  function showConsent(){
-    if(banner)return;
-    banner=document.createElement("div");
-    banner.className="consent";banner.setAttribute("role","region");banner.setAttribute("aria-label","Cookie choice");
-    banner.innerHTML='<p>We use Google Analytics cookies to see how people find Omeora. No ads, and we never sell your data. <a href="https://app.omeora.com/privacy">Privacy</a></p><div class="consent-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-ghost" data-c="granted">Accept</button></div>';
-    banner.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(c)choose(c)});
-    document.body.appendChild(banner);
-  }
-  if(ga&&ga.ask&&!ga.choice)showConsent();
-  document.querySelectorAll("[data-cookie-settings]").forEach(function(b){b.addEventListener("click",showConsent)});
-
-  var form=document.getElementById("join-form");
-  if(!form)return;
-  var msg=document.getElementById("msg"),input=document.getElementById("email");
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
-    if(form.website.value){return}
-    var email=input.value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className="msg err";msg.textContent="That email doesn't look quite right.";input.focus();return}
-    var btn=form.querySelector("button");btn.disabled=true;btn.style.opacity=".6";
-    msg.className="msg";msg.textContent="Adding you…";
-    fetch(SUPABASE_URL+"/rest/v1/early_access",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({email:email,source:form.dataset.source||"landing"})})
-      .then(function(r){
-        if(r.ok||r.status===409){msg.className="msg ok";msg.textContent=r.status===409?"You're already on the list. We'll be in touch.":"You're on the list. We'll email you when your spot opens.";form.reset()}
-        else throw new Error(r.status);
-      })
-      .catch(function(){msg.className="msg err";msg.textContent="Something went wrong. Please try again in a moment."})
-      .then(function(){btn.disabled=false;btn.style.opacity=""});
+  const form = document.querySelector('#join-form');
+  if (!form) return;
+  const input = form.elements.email, msg = document.querySelector('#msg'), button = form.querySelector('button');
+  button.disabled = false;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (form.elements.website.value) return;
+    const email = input.value.trim();
+    if (!input.checkValidity() || !email) {
+      input.setAttribute('aria-invalid','true');
+      msg.textContent = 'Enter a valid email address.';
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    if (!isProduction) {
+      msg.textContent = 'Preview only: no email was submitted.';
+      return;
+    }
+    button.disabled = true;
+    msg.textContent = 'Adding you…';
+    try {
+      const result = await fetch('https://vhdgzetrzcypkanpqzrz.supabase.co/rest/v1/early_access',{
+        method:'POST',
+        headers:{apikey:'sb_publishable_kBjO_LNoqUfizTNbOVXKQw_dgB4PyVF','Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({email,source:form.dataset.source || 'landing'})
+      });
+      if (!result.ok && result.status !== 409) throw new Error('request failed');
+      msg.textContent = 'Thanks. We’ll email you about early access.';
+      form.reset();
+    } catch (_) {
+      msg.textContent = 'We couldn’t save your email. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
   });
 })();
