@@ -92,7 +92,7 @@ for key, (slug, title, description) in PAGES.items():
     article = re.sub(r'(<section class="heroDeck">\s*<div class="wrap[^"]*">\s*<div[^>]*>)',r'\1'+crumb,article,count=1)
     output(slug+'/index.html',page(heading,description,path,'guide',guide_header(slug)+
         '<main id="main-content">'+article+'</main>'+template('guide-footer'),[breadcrumbs,metadata]))
-output('privacy/index.html',page('Website Privacy | Omeora','How the Omeora marketing website handles early access emails and optional analytics.','/privacy/','guide',
+output('privacy/index.html',page('Website Privacy | Omeora','How the Omeora marketing website handles early access emails, hosting, and privacy requests.','/privacy/','guide',
     guide_header()+'<main id="main-content" class="wrap reference legal">'+template('privacy')+'</main>'+template('guide-footer')))
 output('404.html',page('Page Not Found | Omeora','This address does not point to an Omeora page.','/404.html','guide',
     guide_header()+f'<main id="main-content" class="wrap reference legal"><h1>Page not found</h1><p><a href="/">Go to the homepage</a> or <a href="https://app.omeora.com/">open the app</a>.</p><ul>{GUIDE_LINKS}</ul></main>'+template('guide-footer'),index=False))

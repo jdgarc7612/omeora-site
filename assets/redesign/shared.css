@@ -52,17 +52,9 @@ a.read-more,.tileCopy a,.mini a,.study-note a{text-decoration:underline;text-und
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .join-privacy a{text-decoration:underline}
 .msg:empty{display:none}
-.consent-dialog{position:fixed;inset:auto 16px 16px auto;max-width:min(460px,calc(100% - 32px));width:100%;margin:0;padding:18px;color:#211b17;background:#fff6e7;border:1px solid #bb9a72;border-radius:10px;box-shadow:0 12px 45px #17151555;z-index:40;font:16px/1.5 Text,system-ui,sans-serif}
-.consent-dialog::backdrop{background:#0007}
-.consent-dialog h2{font:700 22px Page,Georgia,serif;margin:0}
-.consent-dialog p{margin:8px 0 12px}
-.consent-dialog a{text-decoration:underline}
-.consent-dialog form{display:flex;flex-wrap:wrap;gap:8px}
-.consent-dialog button,.legal button{min-height:44px;padding:8px 12px;background:#30251d;color:white;font:inherit;border:1px solid #30251d;border-radius:5px;cursor:pointer}
-.consent-dialog button[data-close]{background:transparent;color:#30251d}
 .breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px;color:#f6e6d2;font-size:.82rem}
 .breadcrumb a,.reference a,.legal a{text-decoration:underline;text-underline-offset:.18em}
-.reference{padding-block:20px 35px;color:#32271e}
+.reference{padding-block:20px 35px;color:inherit}
 .reference details{max-width:49rem}
 .reference p,.reference li{font:16px/1.65 Text,system-ui,sans-serif}
 .reference ul,.reference ol{padding-left:25px}
@@ -79,3 +71,10 @@ a.read-more,.tileCopy a,.mini a,.study-note a{text-decoration:underline;text-und
  .home-layout .hero .lede,.guide-layout .heroDeck .lede{font-size:1rem}
  .home-layout .join p,.guide-layout .join p,.guide-layout .example p,.guide-layout .paper .detail,.guide-layout .steps p{font-size:.95rem}
 }
+
+.demo-nudge{padding:clamp(16px,3vw,30px);border-radius:8px;background:#f8f1e6;color:#30251d;border:1px solid #cdb69d}
+.demo-tag{font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;color:#744c2e}
+.demo-nudge .demo-title{font:500 clamp(24px,3vw,32px)/1.1 Page,Georgia,serif;margin:12px 0}
+.demo-time,.demo-choices{margin:8px 0 0;font-size:.95rem;color:#514032}
+.demo-choices{padding-top:12px;border-top:1px solid #cdb69d}
+.footer nav a,.end nav a,.end .footLinks a,.bottom .related a{display:inline-flex;align-items:center;min-height:32px}

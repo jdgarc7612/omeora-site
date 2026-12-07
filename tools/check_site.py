@@ -17,10 +17,12 @@ class Page(HTMLParser):
         self.links, self.images, self.jsonld = [], [], []
         self.canonical = self.description = self.title = self.robots = ''
         self.cur = self.script = None
+        self.hidden_content = []
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
         if 'id' in d: self.ids[d['id']] += 1
+        if tag in ('main', 'article', 'h1') and 'hidden' in d: self.hidden_content.append(tag)
         if tag == 'a': self.links.append(d.get('href'))
         if tag == 'main': self.main += 1
         if tag == 'h1': self.h1 += 1
@@ -51,7 +53,11 @@ for url in urls + [origin+'/404.html']:
     assert parsed.scheme == 'https' and parsed.netloc == 'omeora.com'
     path = parsed.path
     data = root/(path.lstrip('/')+('index.html' if path.endswith('/') else ''))
-    page = routes[path] = Page(data.read_text())
+    source = data.read_text()
+    assert 'New page concept' not in source and 'nudge.webp' not in source, path
+    assert 'googletagmanager.com' not in source and 'google-analytics.com' not in source, path
+    page = routes[path] = Page(source)
+    assert not page.hidden_content, (path, page.hidden_content)
     assert page.h1 == page.main == 1 and page.ids['main-content'] == 1, path
     assert max(page.ids.values()) == 1, (path,page.ids)
     assert page.title and page.description, path
@@ -72,4 +78,7 @@ for path,page in routes.items():
         if target in routes:
             if resolved.fragment:assert resolved.fragment in routes[target].ids,(path,link)
         else: assert (root/target.lstrip('/')).is_file(), (path,link)
+site_js = (root/'assets/site.js').read_text()
+assert all(needle not in site_js for needle in ('googletagmanager', 'google-analytics', 'gtag(', 'dataLayer', 'document.cookie'))
+assert not (root/'assets/redesign/nudge.webp').exists()
 print('10 indexable URLs; legacy paths, anchors, schema, unique metadata, 404, internal links and image attributes passed.')
