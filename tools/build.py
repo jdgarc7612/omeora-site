@@ -31,6 +31,9 @@ def output(path, text):
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text, encoding='utf-8')
 def page(title, description, path, variant, body, markup=(), index=True, image='/og-image.png'):
+    menu = template('mobile-menu')
+    menu = menu.replace(f'href="{path}"', f'href="{path}" aria-current="page"')
+    body = body.replace('<!-- mobile-menu -->', menu, 1)
     canonical = BASE + path
     t, d, og = escape(title), escape(description), BASE + image
     social = f'''
@@ -62,10 +65,10 @@ def page(title, description, path, variant, body, markup=(), index=True, image='
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/redesign/{variant}.css?v=2">
-<link rel="stylesheet" href="/assets/redesign/shared.css?v=2">
+<link rel="stylesheet" href="/assets/redesign/shared.css?v=3">
 {social}
 {structured}
-<script defer src="/assets/site.js?v=6"></script>
+<script defer src="/assets/site.js?v=7"></script>
 </head>
 <body class="{variant}-layout">
 <a class="skip-link" href="#main-content">Skip to content</a>
