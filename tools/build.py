@@ -61,8 +61,8 @@ def page(title, description, path, variant, body, markup=(), index=True, image='
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/redesign/{variant}.css">
-<link rel="stylesheet" href="/assets/redesign/shared.css">
+<link rel="stylesheet" href="/assets/redesign/{variant}.css?v=2">
+<link rel="stylesheet" href="/assets/redesign/shared.css?v=2">
 {social}
 {structured}
 <script defer src="/assets/site.js?v=6"></script>
