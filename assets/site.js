@@ -5,14 +5,31 @@
   const menu = document.querySelector('.mobile-menu');
   if (menu) {
     const toggle = menu.querySelector('summary');
+    const panel = menu.querySelector('.mobile-menu-panel');
+    const label = toggle.querySelector('.menu-label');
+    const syncMenu = () => {
+      panel.hidden = !menu.open;
+      label.textContent = menu.open ? 'Close' : 'Menu';
+    };
+    const setMenuOpen = (open) => {
+      menu.open = open;
+      syncMenu();
+    };
+    syncMenu();
+    // Hide the floating panel explicitly, not just through the native disclosure.
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setMenuOpen(!menu.open);
+    });
+    menu.addEventListener('toggle', syncMenu);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && menu.open) {
-        menu.open = false;
+        setMenuOpen(false);
         toggle.focus();
       }
     });
     document.addEventListener('click', (event) => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
+      if (menu.open && !menu.contains(event.target)) setMenuOpen(false);
     });
     menu.addEventListener('click', (event) => {
       const link = event.target.closest('a');
@@ -21,7 +38,7 @@
       const url = new URL(link.href);
       if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
         const section = document.getElementById(url.hash.slice(1))?.closest('section');
-        menu.open = false;
+        setMenuOpen(false);
         if (section) {
           section.setAttribute('tabindex', '-1');
           requestAnimationFrame(() => section.focus({preventScroll:true}));
@@ -29,7 +46,7 @@
       }
     });
     window.matchMedia('(max-width: 767px) and (orientation: portrait)').addEventListener?.('change', (event) => {
-      if (!event.matches) menu.open = false;
+      if (!event.matches) setMenuOpen(false);
     });
   }
 
