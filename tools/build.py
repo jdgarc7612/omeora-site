@@ -234,7 +234,7 @@ HOME_FAQ = [
  ("Can I check the verses Ora cites?",
   "<p>Yes. Every verse Ora cites opens right in your Bible, so you can check it for yourself. Ora treats the Bible as the final standard and says plainly when an idea goes beyond the text. On questions faithful Christians disagree about, it lays out the main views and the passages behind each. Ora can still be wrong, so read the verses and talk big questions through with your pastor or church.</p>"),
  ("What is a nudge?",
-  "<p>A nudge is a prompting you felt from the Holy Spirit, saved in your own words in one line, with a time you pick to be reminded. Later you mark it Did it, Not yet, or Let it go. There are no streaks and no guilt. The prompting is yours: Omeora and Ora never tell you what God is saying.</p>"),
+  "<p>A nudge is a prompting you felt from the Holy Spirit, saved in your own words in one line, with a time you pick to be reminded. Later you mark it Did it, Not yet, or Let it go. There are no streaks and no guilt. That prompting is between you and God. Omeora and Ora never tell you what God is saying.</p>"),
  ("Who is Omeora for?",
   "<p>Everyday Christians, whether you're just starting to read the Bible or have read it for years. You don't need to be a pastor or a scholar. If you've ever finished a chapter and wondered what it meant, Omeora is for you.</p>"),
  ("Does Omeora work on my phone?",
@@ -309,7 +309,7 @@ def build_home():
         <p class="eyebrow">Nudges</p>
         <h2>A nudge you felt.</h2>
         <p>Save a prompting you felt from the Holy Spirit, to do something or to hold back, in one line of your own words. Pick a time to be reminded, then mark it Did it, Not yet, or Let it go, with no streaks and no guilt.</p>
-        <p>The prompting is yours: Omeora and Ora never tell you what God is saying.</p>
+        <p>That prompting is between you and God. Omeora and Ora never tell you what God is saying.</p>
       </div>
       <figure class="nudge-card reveal">
         <p class="nudge-kicker">Example</p>
