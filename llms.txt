@@ -4,7 +4,8 @@
 
 - Every chapter of all 66 books opens with a Setting card (who wrote it, when, to whom, what was happening) and Go Deeper notes.
 - Tap any word to see the Hebrew, Aramaic or Greek behind the English, with meaning, form and where else it appears (follows the Berean Standard Bible).
-- Ask AI answers questions about Scripture, cites every verse it uses, treats the Bible as the final standard and presents disputed questions fairly. 5 free questions a day.
+- Ora, in Ask AI, answers questions about Scripture. Every verse Ora cites opens right in your Bible, so you can check it for yourself. Ora treats the Bible as the final standard, says when an idea goes beyond the text, and presents disputed questions fairly. Ora can still be wrong. 5 free questions a day.
+- Nudges: save a prompting you felt from the Holy Spirit, in your own words and in one line, and pick a time to be reminded. Later mark it Did it, Not yet, or Let it go. No streaks and no guilt. Omeora and Ora never tell you what God is saying.
 - Maps of the places in the Gospels and Acts; tap a place to see what happened there.
 - 13 guided studies of 5 to 8 days, each with an illustrated cover and an info page.
 - Your notes, highlights and saved Ask AI answers show again when you return to a verse.
