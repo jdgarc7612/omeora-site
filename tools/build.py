@@ -97,11 +97,13 @@ for key, (slug, title, description) in PAGES.items():
         '<main id="main-content">'+article+'</main>'+template('guide-footer'),[breadcrumbs,metadata]))
 output('privacy/index.html',page('Website Privacy | Omeora','How the Omeora marketing website handles early access emails, hosting, and privacy requests.','/privacy/','guide',
     guide_header()+'<main id="main-content" class="wrap reference legal">'+template('privacy')+'</main>'+template('guide-footer')))
+output('delete-account/index.html',page('Delete Your Account | Omeora','How to delete your Omeora account and data, including how to request deletion without signing in.','/delete-account/','guide',
+    guide_header()+'<main id="main-content" class="wrap reference legal">'+template('delete-account')+'</main>'+template('guide-footer')))
 output('404.html',page('Page Not Found | Omeora','This address does not point to an Omeora page.','/404.html','guide',
     guide_header()+f'<main id="main-content" class="wrap reference legal"><h1>Page not found</h1><p><a href="/">Go to the homepage</a> or <a href="https://app.omeora.com/">open the app</a>.</p><ul>{GUIDE_LINKS}</ul></main>'+template('guide-footer'),index=False))
-paths = ['/', *(f'/{slug}/' for slug,_,_ in PAGES.values()), '/privacy/']
+paths = ['/', *(f'/{slug}/' for slug,_,_ in PAGES.values()), '/privacy/', '/delete-account/']
 output('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
        ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{DATE}</lastmod></url>\n' for p in paths)+'</urlset>\n')
 output('llms.txt','# Omeora\n\n> A web Bible study app for everyday believers. Understand Scripture and live out what you believe.\n\n## Feature guides\n\n'+
-       ''.join(f'- [{title}]({BASE}/{slug}/): {description}\n' for slug,title,description in PAGES.values())+'\n## Other links\n\n- [Homepage]('+BASE+'/)\n- [Website privacy]('+BASE+'/privacy/)\n- [App privacy](https://app.omeora.com/privacy)\n')
+       ''.join(f'- [{title}]({BASE}/{slug}/): {description}\n' for slug,title,description in PAGES.values())+'\n## Other links\n\n- [Homepage]('+BASE+'/)\n- [Website privacy]('+BASE+'/privacy/)\n- [App privacy](https://app.omeora.com/privacy)\n- [Delete account]('+BASE+'/delete-account/)\n')
 print(f'Built {len(paths)} indexable pages and a custom 404.')
