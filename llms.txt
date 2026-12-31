@@ -18,3 +18,4 @@
 - [Homepage](https://omeora.com/)
 - [Website privacy](https://omeora.com/privacy/)
 - [App privacy](https://app.omeora.com/privacy)
+- [Delete account](https://omeora.com/delete-account/)

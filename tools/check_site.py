@@ -44,7 +44,7 @@ class Page(HTMLParser):
 
 ns = {'sm':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls = [n.text for n in ET.parse(root/'sitemap.xml').findall('.//sm:loc',ns)]
-assert len(urls) == len(set(urls)) == 10
+assert len(urls) == len(set(urls)) == 11
 legacy = {'/', '/bible-chapter-context/', '/hebrew-greek-word-study/', '/soap-bible-study/', '/bible-verse-memorization/'}
 assert legacy.issubset({urlsplit(url).path for url in urls})
 assert 'Sitemap: '+origin+'/sitemap.xml' in (root/'robots.txt').read_text()
@@ -83,4 +83,4 @@ for path,page in routes.items():
 site_js = (root/'assets/site.js').read_text()
 assert all(needle not in site_js for needle in ('googletagmanager', 'google-analytics', 'gtag(', 'dataLayer', 'document.cookie'))
 assert not (root/'assets/redesign/nudge.webp').exists()
-print('10 indexable URLs; legacy paths, anchors, schema, unique metadata, 404, internal links and image attributes passed.')
+print('11 indexable URLs; legacy paths, anchors, schema, unique metadata, 404, internal links and image attributes passed.')
